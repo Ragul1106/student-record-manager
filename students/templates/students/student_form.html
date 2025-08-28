@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Edit Student{% else %}Register Student{% endif %}{% endblock %}
+{% block content %}
+  <h2 class="mb-3">{% if form.instance.pk %}Edit Student{% else %}Register Student{% endif %}</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ form.name.id_for_label }}">Name</label>
+      {{ form.name }}
+      {{ form.name.errors }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="{{ form.roll_no.id_for_label }}">Roll No</label>
+      {{ form.roll_no }}
+      {{ form.roll_no.errors }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="{{ form.course.id_for_label }}">Course</label>
+      {{ form.course }}
+      {{ form.course.errors }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="{{ form.age.id_for_label }}">Age</label>
+      {{ form.age }}
+      {{ form.age.errors }}
+    </div>
+    <button type="submit" class="btn btn-primary">{% if form.instance.pk %}Update{% else %}Create{% endif %}</button>
+    <a href="{% url 'students:student-list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}

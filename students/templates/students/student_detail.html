@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ student.name }} - Details{% endblock %}
+{% block content %}
+  <h2>{{ student.name }}</h2>
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Roll No:</strong> {{ student.roll_no }}</li>
+    <li class="list-group-item"><strong>Course:</strong> {{ student.course }}</li>
+    <li class="list-group-item"><strong>Age:</strong> {{ student.age }}</li>
+  </ul>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'students:student-update' student.pk %}">Edit</a>
+    <a class="btn btn-outline-danger" href="{% url 'students:student-delete' student.pk %}">Delete</a>
+    <a class="btn btn-secondary" href="{% url 'students:student-list' %}">Back</a>
+  </div>
+{% endblock %}

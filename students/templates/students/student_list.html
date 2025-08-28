@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Students - List{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">All Students</h2>
+    <a class="btn btn-success" href="{% url 'students:student-create' %}">Register Student</a>
+  </div>
+  {% if students %}
+    <ul class="list-group">
+      {% for s in students %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <a href="{% url 'students:student-detail' s.pk %}">{{ s.name }}</a>
+            <small class="text-muted ms-2">Roll: {{ s.roll_no }} | Course: {{ s.course }}</small>
+          </div>
+          <div>
+            <a class="btn btn-sm btn-primary" href="{% url 'students:student-update' s.pk %}">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'students:student-delete' s.pk %}">Delete</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No students registered.</p>
+  {% endif %}
+{% endblock %}
