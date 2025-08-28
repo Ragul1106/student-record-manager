@@ -7,9 +7,23 @@ from django.contrib import messages
 from .models import Student
 from .forms import StudentForm
 from django.shortcuts import render
+from django.db.models import Count, Avg
+from .models import Student
 
 def home(request):
-    return render(request, 'home.html')
+    total_students = Student.objects.count()
+    distinct_courses = Student.objects.values('course').distinct().count()
+    avg_age = Student.objects.aggregate(avg_age=Avg('age'))['avg_age'] or 0
+    recent_students = Student.objects.order_by('-id')[:5]
+
+    context = {
+        'total_students': total_students,
+        'distinct_courses': distinct_courses,
+        'avg_age': round(avg_age, 1) if avg_age else 0,
+        'recent_students': recent_students,
+    }
+    return render(request, 'home.html', context)
+
 class StudentListView(ListView):
     model = Student
     template_name = 'students/student_list.html'
